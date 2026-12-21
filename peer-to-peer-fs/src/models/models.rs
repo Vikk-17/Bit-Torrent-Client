@@ -45,11 +45,3 @@ pub struct TorrentFileMetadata {
     pub announce: String,
     pub info: Info,
 }
-
-#[derive(Debug)]
-pub enum DecodeError {
-    InvalidInteger,
-    InvalidDelimeter,
-    InvalidString,
-    InvalidBencode,
-}
