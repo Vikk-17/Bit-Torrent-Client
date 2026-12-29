@@ -18,7 +18,8 @@
 //! Byte strings are represented as `Vec<u8>` to preserve arbitrary
 //! binary data without requiring valid UTF-8.
 
-use crate::models::models::{Bencode, DecodeError};
+use crate::errors::errors::DecodeError;
+use crate::models::models::Bencode;
 use std::collections::BTreeMap;
 
 pub struct Decoder;

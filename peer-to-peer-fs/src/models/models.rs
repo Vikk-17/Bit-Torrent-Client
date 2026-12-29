@@ -1,4 +1,5 @@
 use clap::Parser;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
@@ -17,7 +18,7 @@ pub struct FileMetadata {
     pub piece_length: usize,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Deserialize)]
 pub struct Info {
     // maps to a UTF-8 encoded string
     // filename
@@ -40,8 +41,31 @@ pub enum Bencode {
     Dictionary(BTreeMap<Vec<u8>, Bencode>),
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Deserialize)]
 pub struct TorrentFileMetadata {
     pub announce: String,
     pub info: Info,
+}
+
+#[derive(Debug, Clone)]
+pub enum TrackerState {
+    STARTED,
+    COMPLETED,
+    STOPPED,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct TrackerRequest {
+    // pub info_hash: String,
+    pub peer_id: String,
+    // optional: BEP V3
+    // pub ip: Option<String>,
+    pub port: u16,
+    pub uploaded: usize,
+    pub downloaded: usize,
+    pub left: usize,
+    // optional: BEP V3
+    // pub event: Option<TrackerState>,
+    // 0/1
+    pub compact: u8,
 }

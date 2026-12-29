@@ -42,6 +42,8 @@ impl Listener {
         }
     }
 
+    // hold the permit without directly using it
+    // TODO: we can get the arc directly w/o owning the semaphore permit
     pub async fn handle_peer(mut socket: TcpStream, _permit: OwnedSemaphorePermit) {
         let mut buf = [0; 1024];
         // read each bytes
@@ -71,25 +73,20 @@ impl Listener {
             .map_err(|_| NetworError::FailedConnection)?;
 
         loop {
-            // let permit = semaphore.clone().acquire_owned().await.unwrap();
             // waits on multiple async computation
             // returns when a single computation completes
             tokio::select! {
                 // either get the connection or shutdown
                 result = semaphore.clone().acquire_owned() => {
                     let permit = result.unwrap();
-                    // grab the connection and hold one for permit
-                    // not await: cause we are already using tokio::select! that does the job
-
+                    // not await: cause we are already using tokio::select! does the job
                     tokio::select! {
+                        // inbound tcp connection
                         res = listener.accept() => {
                             let (socket, addr) = res
                                 .map_err(|_| NetworError::ListenerFailed)?;
                             println!("Accepted Peer: {}", addr);
                             tokio::spawn(async move {
-                                // while in thread we need to acuire for each thread
-                                // let value = permit.clone().acquire_owned().await.unwrap();
-                                // println!("Does have the permit: {:?}", permit);
                                 println!("Handler Started");
                                 Self::handle_peer(socket, permit).await;
                             });
@@ -109,9 +106,7 @@ impl Listener {
                         }
                     }
                 }
-                // shutdown signal
-                // coming to this block
-                // on shutdown signal getting the println statetment
+
                 result = signal::ctrl_c() => {
                     match result {
                         Ok(()) => {
