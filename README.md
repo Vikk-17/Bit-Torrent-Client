@@ -44,6 +44,10 @@ The tracker code currently sends HTTP announces. UDP announce support is a TODO.
 - `src/models/` — torrent, bencode, and tracker data types
 - `src/errors/` — decoding and network errors
 
+## First draft
+
+![First draft project diagram](first_draft.svg)
+
 ## Notion docs
 
 - [Project documentation](https://app.notion.com/p/p2p-file-sharing-4372d204584780a09454f8420fb7f482)
