@@ -44,9 +44,28 @@ The tracker code currently sends HTTP announces. UDP announce support is a TODO.
 - `src/models/` — torrent, bencode, and tracker data types
 - `src/errors/` — decoding and network errors
 
-## First draft
+<!-- ## First draft -->
+<!-- ![First draft project diagram](first_draft.svg) -->
 
-![First draft project diagram](first_draft.svg)
+## Development checks
+
+Run these commands from the repository root:
+
+```sh
+# Lint GitHub Actions workflows
+go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+# Check Rust formatting
+cargo fmt --all -- --check
+
+# Run Clippy
+cargo clippy --all-targets -- -D warnings
+
+# Run tests
+cargo test --all-targets
+```
+
+GitHub Actions runs the same checks on pushes and pull requests. Dependabot checks Cargo dependencies and GitHub Actions weekly and opens update pull requests when needed.
 
 ## Notion docs
 
