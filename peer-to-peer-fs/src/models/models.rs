@@ -56,16 +56,15 @@ pub enum TrackerState {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct TrackerRequest {
-    // pub info_hash: String,
-    pub peer_id: String,
+    pub info_hash: [u8; 20],
+    pub peer_id: [u8; 20],
+    pub port: u16,
+    pub uploaded: u64,
+    pub downloaded: u64,
+    pub left: u64,
+    pub compact: u8,
     // optional: BEP V3
     // pub ip: Option<String>,
-    pub port: u16,
-    pub uploaded: usize,
-    pub downloaded: usize,
-    pub left: usize,
     // optional: BEP V3
     // pub event: Option<TrackerState>,
-    // 0/1
-    pub compact: u8,
 }
