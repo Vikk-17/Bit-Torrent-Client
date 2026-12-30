@@ -1,1 +1,8 @@
 target/
+*.pdf
+*.iso
+*.torrent
+*.log
+*.txt
+
+.env
