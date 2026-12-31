@@ -4,6 +4,18 @@ on:
   push:
   pull_request:
 
+  workflow_dispatch:
+    # Optional: define custom inputs shown in the UI popup
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
 jobs:
   rust:
     runs-on: ubuntu-latest
