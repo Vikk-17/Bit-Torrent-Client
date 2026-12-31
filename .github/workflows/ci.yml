@@ -8,6 +8,8 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
+      - uses: rui314/setup-mold@v1
+
       - uses: actions/checkout@v7
 
       - name: Lint GitHub Actions workflows

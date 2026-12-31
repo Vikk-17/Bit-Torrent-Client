@@ -4,6 +4,3 @@ target/
 *.torrent
 *.log
 *.txt
-
-.env
-.cargo/
